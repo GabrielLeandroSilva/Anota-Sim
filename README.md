@@ -51,7 +51,7 @@ A troca entre abas possui animações suaves e suporte a swipe no mobile.
 
 O projeto está hospedado na **Vercel**:
 
-🔗 https://anotasim.vercel.app
+🔗 https://anota-sim.vercel.app
 
 Pode ser instalado como aplicativo no celular (PWA).
 
@@ -60,8 +60,8 @@ Pode ser instalado como aplicativo no celular (PWA).
 ## 📦 Instalação local
 
 ```bash
-git clone https://github.com/seu-usuario/anotasim.git
-cd anotasim
+git clone https://github.com/GabrielLeandroSilva/Anota-Sim.git
+cd Anota-Sim
 npm install
 npm run dev
 ```
