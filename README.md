@@ -1,5 +1,7 @@
 # 📝 AnotaSim
 
+[![CI](https://github.com/GabrielLeandroSilva/Anota-Sim/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielLeandroSilva/Anota-Sim/actions/workflows/ci.yml)
+
 **AnotaSim** é um aplicativo simples, rápido e moderno para organizar tarefas do dia a dia.  
 Funciona como um **Todo App diário**, com foco em clareza, fluidez e uso offline.
 
@@ -87,6 +89,18 @@ types/
 - Sem backend (localStorage)
 - Foco em simplicidade e performance
 - PWA para instalação da aplicação
+
+---
+
+## 🧪 Qualidade e testes
+
+```bash
+npm run lint   # ESLint
+npm test       # Vitest — datas, prazos e agrupamento de tarefas (src/app/utils)
+npm run build  # build de produção (next build --webpack)
+```
+
+O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda lint, testes e build em cada push/PR para `main` (Node 22), sem segredos nem serviços externos.
 
 ---
 

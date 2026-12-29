@@ -5,31 +5,7 @@ import { Task } from "../types/Task";
 import { getTasksFromStorage, saveTasksToStorage } from "../app/utils/storage";
 import { getTodayInputDate, isSameDay } from "../app/utils/date";
 
-export function useTasks() {
-  const [tasks, setTasks] = useState<Task[]>([]);
-
-  // Carrega do localStorage
-  useEffect(() => {
-    const storedTasks = getTasksFromStorage();
-    setTasks(storedTasks);
-  }, []);
-
-  useEffect(() => {
-    if (tasks.length === 0) return;
-  
-    const updated = ensureHabitTasks(tasks);
-  
-    if (updated.length !== tasks.length) {
-      setTasks(updated);
-    }
-  }, [tasks]);
-
-  // Persiste no localStorage
-  useEffect(() => {
-    saveTasksToStorage(tasks);
-  }, [tasks]);
-
-  function ensureHabitTasks(tasks: Task[]) {
+function ensureHabitTasks(tasks: Task[]) {
     const today = getTodayInputDate();
   
     const habitBases = tasks.filter(
@@ -67,6 +43,32 @@ export function useTasks() {
   
     return [...tasks, ...newInstances];
   }
+
+export function useTasks() {
+  const [tasks, setTasks] = useState<Task[]>([]);
+
+  // Carrega do localStorage
+  useEffect(() => {
+    const storedTasks = getTasksFromStorage();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hidratação: tarefas só existem no localStorage do cliente
+    setTasks(storedTasks);
+  }, []);
+
+  useEffect(() => {
+    if (tasks.length === 0) return;
+  
+    const updated = ensureHabitTasks(tasks);
+  
+    if (updated.length !== tasks.length) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- instancia hábitos do dia uma única vez quando a data ainda não tem a instância
+      setTasks(updated);
+    }
+  }, [tasks]);
+
+  // Persiste no localStorage
+  useEffect(() => {
+    saveTasksToStorage(tasks);
+  }, [tasks]);
 
   function addTask(title: string, date: string, category: string) {
     if (!title.trim()) return;

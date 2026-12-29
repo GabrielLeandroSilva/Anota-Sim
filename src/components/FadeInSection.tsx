@@ -7,18 +7,16 @@ interface FadeInSectionProps {
     triggerKey: string;
 }
 
-export function FadeInSection({ children, triggerKey }: FadeInSectionProps) {
+function FadeIn({ children }: { children: React.ReactNode }) {
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        setVisible(false);
-
         const timeout = setTimeout(() => {
             setVisible(true);
         }, 20);
 
         return () => clearTimeout(timeout);
-    }, [triggerKey]);
+    }, []);
 
     return (
         <div
@@ -30,4 +28,9 @@ export function FadeInSection({ children, triggerKey }: FadeInSectionProps) {
             {children}
         </div>
     )
+}
+
+export function FadeInSection({ children, triggerKey }: FadeInSectionProps) {
+    // remontar pelo key reinicia a transição quando o triggerKey muda, sem setState síncrono no effect
+    return <FadeIn key={triggerKey}>{children}</FadeIn>;
 }

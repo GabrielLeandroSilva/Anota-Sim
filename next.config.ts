@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- next-pwa é CommonJS e o next.config roda em Node
 const withPWA = require("next-pwa")({
   dest: "public",
   register: true,
